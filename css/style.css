@@ -390,3 +390,51 @@ nav.links a{white-space:nowrap}
   .btn-sm{padding:.5rem .75rem;font-size:.9rem}
   .theme-btn{width:40px;height:40px}
 }
+
+/* ===== Menu hambúrguer (celular, até 640 px) =====
+   Em 641 px ou mais nada muda: o menu horizontal continua como era. */
+.menu-btn,.menu-scrim,.menu-cta{display:none}
+.menu-btn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);place-items:center;cursor:pointer;transition:border-color .2s,color .2s}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{border-color:var(--brand);color:var(--brand)}
+.menu-btn .bars{position:relative;display:block;width:20px;height:14px}
+.menu-btn .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:top .26s cubic-bezier(.2,.7,.2,1),transform .26s cubic-bezier(.2,.7,.2,1),opacity .18s}
+.menu-btn .bars i:nth-child(1){top:0}
+.menu-btn .bars i:nth-child(2){top:6px}
+.menu-btn .bars i:nth-child(3){top:12px}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0;transform:scaleX(.3)}
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+html.menu-lock{overflow:hidden}
+@media(max-width:640px){
+  .nav-js .menu-btn{display:grid}
+  .nav-js nav.links{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:100%;left:0;right:0;z-index:2;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:0 20px 36px rgba(4,12,28,.22);
+    padding:4px 20px calc(16px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100vh - var(--hdr,66px) - 8px);max-height:calc(100dvh - var(--hdr,66px) - 8px);
+    overflow-y:auto;overscroll-behavior:contain;
+    visibility:hidden;opacity:0;transform:translateY(-10px);
+    transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s
+  }
+  .nav-js .topbar.menu-open nav.links{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+  .nav-js nav.links a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:12px 4px;font-size:1.08rem;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav-js nav.links a::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.4}
+  .nav-js nav.links a:hover,.nav-js nav.links a:focus-visible{color:var(--brand)}
+  .nav-js nav.links a[aria-current]{color:var(--brand);font-weight:700;border-bottom-color:var(--line)}
+  .nav-js nav.links a[aria-current]::after{opacity:1}
+  .nav-js nav.links a.menu-cta{justify-content:center;gap:.5rem;margin-top:16px;padding:.9rem 1.4rem;border:2px solid transparent;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:1rem}
+  .nav-js nav.links a.menu-cta::after{display:none}
+  .nav-js nav.links a.menu-cta:hover,.nav-js nav.links a.menu-cta:focus-visible{color:var(--accent-ink);filter:brightness(1.06)}
+  .nav-js .menu-scrim{display:block;position:absolute;top:100%;left:0;width:100%;height:100vh;z-index:1;background:rgba(4,10,22,.5);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .nav-js .topbar.menu-open .menu-scrim{opacity:1;visibility:visible;transition-delay:0s}
+}
+@media(max-width:480px){
+  /* sem espaço para três botões ao lado do logo: o "Orçamento" passa para dentro do menu */
+  .nav-js .hdr-actions>.btn{display:none}
+}
+@media(max-width:359px){.menu-btn{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){
+  .nav-js nav.links,.nav-js .menu-scrim,.menu-btn,.menu-btn .bars i{transition:none}
+}

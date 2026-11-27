@@ -11,23 +11,19 @@
 <meta property="og:site_name" content="Julio Cezar Dev">
 <meta property="og:title" content="Julio Cezar Dev | Sites sob medida para o seu negócio">
 <meta property="og:description" content="Sites institucionais, landing pages e sistemas personalizados, no seu nome. A partir de R$ 300, pagamento único.">
-<!-- ATIVAR-AO-PUBLICAR: estas tags precisam do endereço final do site (URL absoluta), que ainda não está definido.
-     Quando souber o endereço: 1) apague os marcadores de comentário deste bloco; 2) troque https://SEU-DOMINIO.com.br/ pelo endereço real, com a barra no final.
-     Sem isso, o WhatsApp mostra o título e o texto do link, mas sem a imagem de prévia, e o Google escolhe sozinho a URL principal.
-<link rel="canonical" href="https://SEU-DOMINIO.com.br/">
-<meta property="og:url" content="https://SEU-DOMINIO.com.br/">
-<meta property="og:image" content="https://SEU-DOMINIO.com.br/assets/images/og-image.jpg">
+<link rel="canonical" href="https://julio-cezar-dev.juliocezar.workers.dev/">
+<meta property="og:url" content="https://julio-cezar-dev.juliocezar.workers.dev/">
+<meta property="og:image" content="https://julio-cezar-dev.juliocezar.workers.dev/assets/images/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Julio Cezar Dev: sites sob medida para o seu negócio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://SEU-DOMINIO.com.br/assets/images/og-image.jpg">
--->
+<meta name="twitter:image" content="https://julio-cezar-dev.juliocezar.workers.dev/assets/images/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Julio Cezar Dev","description":"Criação de sites institucionais, landing pages e sistemas personalizados.","telephone":"+55 69 99273-6701","email":"juliocezardasilva903@gmail.com","sameAs":["https://instagram.com/julio.cezar.s","https://github.com/julio-cezar-s"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Julio Cezar Dev","url":"https://julio-cezar-dev.juliocezar.workers.dev/","description":"Criação de sites institucionais, landing pages e sistemas personalizados.","telephone":"+55 69 99273-6701","email":"juliocezardasilva903@gmail.com","sameAs":["https://instagram.com/julio.cezar.s","https://github.com/julio-cezar-s"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -40,19 +36,22 @@
 <div class="topbar"><div class="wrap">
   <header class="top">
     <a class="logo" href="#topo">Julio Cezar <span>Dev</span></a>
-    <nav class="links" aria-label="Seções">
+    <nav class="links" id="menu-principal" aria-label="Seções">
       <a href="#pacotes">Pacotes</a>
       <a href="#como">Como funciona</a>
       <a href="#seguranca">Segurança</a>
       <a href="#projetos">Projetos</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#sobre">Sobre mim</a>
+      <a class="menu-cta" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Pedir orçamento</a>
     </nav>
     <div class="hdr-actions">
       <button type="button" class="theme-btn" id="tema" aria-label="Ativar tema escuro" title="Alternar tema claro/escuro"><svg class="wa-i" aria-hidden="true" focusable="false"><use id="tema-i" href="#i-moon"/></svg></button>
       <a class="btn btn-wa btn-sm" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener">Orçamento</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </header>
+  <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
 </div><div class="progress" id="prog" aria-hidden="true"></div></div>
 <div class="hero-band"><div class="wrap">
   <main id="topo">

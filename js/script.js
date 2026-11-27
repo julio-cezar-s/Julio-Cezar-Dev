@@ -4,6 +4,7 @@
 
 /* ===== Parte 1: preparação imediata ===== */
 if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("js");
+document.documentElement.classList.add("nav-js");
 try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}
 
 /* ===== Parte 2: interações ===== */
@@ -171,6 +172,43 @@ function iniciarSite(){
       el.style.transitionDelay=Math.min(sibs.indexOf(el),5)*90+'ms';
       io.observe(el);
     });
+  })();
+
+  /* Menu hambúrguer (celular): abre, fecha e acompanha o teclado */
+  (function(){
+    var btn=document.getElementById('menu-btn'),nav=document.getElementById('menu-principal'),
+        bar=document.querySelector('.topbar'),scrim=document.getElementById('menu-scrim'),
+        root=document.documentElement,mq=window.matchMedia?matchMedia('(max-width: 640px)'):null;
+    if(!btn||!nav||!bar)return;
+    function aberto(){return bar.classList.contains('menu-open');}
+    function definir(abrir){
+      bar.classList.toggle('menu-open',abrir);
+      root.classList.toggle('menu-lock',abrir);
+      btn.setAttribute('aria-expanded',abrir?'true':'false');
+      btn.setAttribute('aria-label',abrir?'Fechar menu':'Abrir menu');
+    }
+    btn.addEventListener('click',function(e){
+      var abrir=!aberto();definir(abrir);
+      /* aberto pelo teclado (ou leitor de tela): o foco vai para o primeiro link */
+      if(abrir&&e.detail===0){var a=nav.querySelector('a');if(a)a.focus();}
+    });
+    /* tocar em qualquer link do cabeçalho (seções, logo, orçamento) fecha o menu */
+    bar.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(a&&aberto())definir(false);
+    });
+    if(scrim)scrim.addEventListener('click',function(){definir(false);});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&aberto()){definir(false);btn.focus();}
+    });
+    /* foco saiu do cabeçalho (Tab): fecha */
+    document.addEventListener('focusin',function(e){
+      if(aberto()&&!bar.contains(e.target))definir(false);
+    });
+    /* girou o aparelho ou ampliou a janela: volta ao menu normal */
+    function largura(){if(mq&&!mq.matches&&aberto())definir(false);}
+    if(mq){if(mq.addEventListener)mq.addEventListener('change',largura);else if(mq.addListener)mq.addListener(largura);}
+    window.addEventListener('resize',largura);
   })();
 
   /* Alternância de tema claro/escuro */

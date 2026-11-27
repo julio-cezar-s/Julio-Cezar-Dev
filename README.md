@@ -21,7 +21,8 @@ julio-cezar-dev/
 │       ├── favicon.svg           Ícone da aba do navegador
 │       ├── favicon-48.png        Ícone em PNG (usado por buscadores)
 │       └── apple-touch-icon.png  Ícone ao salvar o site na tela inicial do iPhone
-├── robots.txt            Permite que os buscadores leiam o site
+├── robots.txt            Permite que os buscadores leiam o site e indica o sitemap
+├── sitemap.xml           Lista a página principal para os buscadores
 └── README.md             Este arquivo
 ```
 
@@ -53,7 +54,7 @@ O site é estático e não precisa de build. O Cloudflare Pages só publica o co
 
 ### Antes de começar: onde fica o `index.html`
 
-Dentro do ZIP, os arquivos estão numa pasta chamada `julio-cezar-dev/`. Envie para o GitHub **o conteúdo** dessa pasta (`index.html`, `404.html`, `css/`, `js/`, `assets/`, `robots.txt` e `README.md`), e não a pasta em si. Na página inicial do repositório, o `index.html` tem que aparecer ao lado de `css`, `js` e `assets`.
+Dentro do ZIP, os arquivos estão numa pasta chamada `julio-cezar-dev/`. Envie para o GitHub **o conteúdo** dessa pasta (`index.html`, `404.html`, `css/`, `js/`, `assets/`, `robots.txt`, `sitemap.xml` e `README.md`), e não a pasta em si. Na página inicial do repositório, o `index.html` tem que aparecer ao lado de `css`, `js` e `assets`.
 
 ### Passo 1: colocar os arquivos no GitHub
 
@@ -101,7 +102,7 @@ Abra o endereço e confira:
 
 ### Passo 4: ajustes que dependem do endereço
 
-O site já vem pronto, mas a URL canônica, a imagem de prévia do WhatsApp e o sitemap precisam do endereço real, que só existe depois do primeiro deploy. Siga a seção **SEO e compartilhamento** mais abaixo, usando `https://NOME.pages.dev/` como endereço. Também vale pedir a revisão do texto da Política de privacidade, que cita a plataforma de hospedagem do site (Cloudflare Pages).
+O site já vem com a URL canônica, a imagem de prévia, o `sitemap.xml` e o `robots.txt` configurados para o endereço `https://julio-cezar-dev.juliocezar.workers.dev/`. Se o seu endereço final for outro, siga a seção **SEO e compartilhamento** mais abaixo. Também vale pedir a revisão do texto da Política de privacidade, que cita a plataforma de hospedagem do site (Cloudflare Pages).
 
 ### Como atualizar o site depois
 
@@ -118,7 +119,7 @@ Em **Workers & Pages** > **Create application** > **Get started** > **Drag and d
 - **Cache:** não é preciso configurar nada. O Pages já cuida do cache e atualiza o conteúdo a cada deploy.
 - **Todos os arquivos ficam públicos:** tudo o que estiver na raiz do repositório é publicado, inclusive este `README.md`. Ele não contém senhas nem chaves. Se não quiser publicá-lo, apague-o do repositório.
 - **Limites do plano gratuito** (confira os valores atuais em https://developers.cloudflare.com/pages/platform/limits/): 500 builds por mês, até 20.000 arquivos por site e 25 MiB por arquivo. Este site usa 10 arquivos pequenos.
-- **Domínio próprio:** pode ser adicionado depois, em **Custom domains** no projeto. Nesse caso, troque o endereço nas tags do bloco `ATIVAR-AO-PUBLICAR`, no `robots.txt` e no sitemap.
+- **Domínio próprio:** pode ser adicionado depois, em **Custom domains** no projeto. Nesse caso, troque o endereço nas tags de SEO do `index.html`, no `robots.txt` e no `sitemap.xml` (veja a seção **SEO e compartilhamento**).
 
 ### Problemas comuns
 
@@ -172,25 +173,19 @@ O site não tem formulários, cookies de rastreamento nem ferramentas de anális
 
 **O que já está pronto no `index.html`:** título e descrição da página, `lang="pt-BR"`, um único `<h1>` com hierarquia de títulos, tags Open Graph (título, descrição, tipo, idioma e nome do site), dados estruturados (JSON-LD) só com informações que já aparecem no site, ícones em PNG e `robots.txt` liberando a leitura.
 
-**O que depende do endereço final do site (ainda não definido).** URL canônica, imagem de prévia e sitemap exigem um endereço absoluto, como `https://seusite.com.br/`. Para não publicar um endereço falso, essas tags estão prontas, mas comentadas, no bloco `ATIVAR-AO-PUBLICAR` dentro do `<head>`. Quando o endereço existir:
+**Endereço configurado:** `https://julio-cezar-dev.juliocezar.workers.dev/` (Cloudflare, `workers.dev`). Já estão ativos:
 
-1. No `index.html`, procure `ATIVAR-AO-PUBLICAR`, apague os marcadores `<!--` e `-->` desse bloco e troque `https://SEU-DOMINIO.com.br/` pelo endereço real (com a `/` no final).
-2. No JSON-LD (logo abaixo, no `<head>`), acrescente `"url": "https://seusite.com.br/"`.
-3. No `robots.txt`, remova o `#` da linha `Sitemap:` e troque o endereço.
-4. Crie na raiz um arquivo `sitemap.xml` com este conteúdo (trocando o endereço e a data):
+- no `index.html`: `<link rel="canonical">`, `og:url`, `og:image` (com tipo, 1200x630 e texto alternativo), `twitter:card` e `twitter:image`, todos com endereço absoluto, e `"url"` no JSON-LD;
+- `sitemap.xml` na raiz, com a página principal (`lastmod` 2026-11-25);
+- `robots.txt` com a linha `Sitemap:` apontando para o `sitemap.xml`.
 
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://seusite.com.br/</loc>
-    <lastmod>2026-11-24</lastmod>
-  </url>
-</urlset>
-```
+**Se o endereço mudar** (por exemplo, ao ligar um domínio próprio em *Custom domains*), troque `https://julio-cezar-dev.juliocezar.workers.dev/` por `https://seudominio.com.br/` em quatro lugares: nas 4 tags do `index.html` (canonical, `og:url`, `og:image`, `twitter:image`), no `"url"` do JSON-LD, no `<loc>` do `sitemap.xml` e na linha `Sitemap:` do `robots.txt`.
 
-5. No Google Search Console, cadastre o site, confirme a propriedade, envie o `sitemap.xml` e use "Inspeção de URL" para pedir a indexação. O Google decide se e quando indexa.
-6. Teste a prévia mandando o link para você mesmo no WhatsApp. O WhatsApp guarda prévias antigas por um tempo; se não atualizar, acrescente `?v=2` ao final do link só para o teste.
+**O que só você pode fazer (depende de contas externas):**
+
+1. No Google Search Console, cadastre o site, confirme a propriedade, envie o `sitemap.xml` e use "Inspeção de URL" para pedir a indexação. O Google decide se e quando indexa.
+2. Teste a prévia mandando o link para você mesmo no WhatsApp. O WhatsApp guarda prévias antigas por um tempo; se não atualizar, acrescente `?v=2` ao final do link só para o teste.
+3. Se quiser que `/qualquer-coisa` mostre o `404.html` do site, confira no Cloudflare se o 404 personalizado das páginas estáticas está ligado (`not_found_handling = "404-page"`); sem isso, aparece a página de erro padrão da Cloudflare.
 
 **Ao colocar imagens reais**, escreva um texto alternativo (`alt`) que descreva o que a imagem mostra, por exemplo `alt="Captura de tela do site de demonstração: Estética JC"`. Imagens só decorativas não precisam de `alt` descritivo. Os modelos estão nos comentários do `index.html`.
 
