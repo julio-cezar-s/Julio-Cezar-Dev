@@ -3,149 +3,565 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MiniBlocos</title>
-
-<!-- CSS (a ordem importa só entre regras de mesma especificidade) -->
+<title>Julio Cezar Dev | Sites sob medida para o seu negócio</title>
+<meta name="description" content="Sites institucionais, landing pages e sistemas personalizados, no seu nome. A partir de R$ 300, pagamento único. Peça orçamento pelo WhatsApp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Julio Cezar Dev">
+<meta property="og:title" content="Julio Cezar Dev | Sites sob medida para o seu negócio">
+<meta property="og:description" content="Sites institucionais, landing pages e sistemas personalizados, no seu nome. A partir de R$ 300, pagamento único.">
+<link rel="canonical" href="https://julio-cezar-dev.juliocezar.workers.dev/">
+<meta property="og:url" content="https://julio-cezar-dev.juliocezar.workers.dev/">
+<meta property="og:image" content="https://julio-cezar-dev.juliocezar.workers.dev/assets/images/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Julio Cezar Dev: sites sob medida para o seu negócio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://julio-cezar-dev.juliocezar.workers.dev/assets/images/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Julio Cezar Dev","url":"https://julio-cezar-dev.juliocezar.workers.dev/","description":"Criação de sites institucionais, landing pages e sistemas personalizados.","telephone":"+55 69 99273-6701","email":"juliocezardasilva903@gmail.com","sameAs":["https://instagram.com/julio.cezar.s","https://github.com/julio-cezar-s"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js"></script>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div id="cross"></div>
-<div id="bar"></div>
-<div id="pk"></div>
-<div id="hud"><div id="hearts"></div><div id="food"></div></div><div id="air"></div><div id="hurt"></div><div id="toast"></div><div id="clock"></div><div id="fade"></div>
-<div id="chest"><div id="chestbox"><div id="cx2">✕</div><h2>📦 Baú</h2><p>Toque num bloco para mover 1 unidade</p><div class="lbl2">No baú</div><div id="cgrid" class="cg"></div><div class="lbl2">Seus blocos</div><div id="igrid" class="cg"></div><div id="cact"><div id="putall">Guardar tudo</div><div id="takeall">Pegar tudo</div></div></div></div>
-<div id="craft"><div id="craftbox"><div id="cx3">✕</div><h2>🔨 Bancada de trabalho</h2><p>Use os blocos do seu inventário para fabricar itens</p><div id="crlist"></div></div></div>
-<div id="furn"><div id="furnbox"><div id="cx4">✕</div><h2>🔥 Forno</h2><p id="furnp"></p><div id="fulist"></div></div></div>
-<div id="map"><div id="mapbox"><div id="mx">✕</div><h2>🌍 Mapa</h2><canvas id="mc" width="384" height="384"></canvas><p>Vermelho: você · Branco: animais · Toque no mapa para marcar um 📍 alfinete · Tecla M fecha</p><button id="pinclr">📍 Remover alfinete</button></div></div>
-<div id="net"><div id="netbox"><div id="nx">✕</div><h2>🌐 Jogar online</h2><p id="nst">Crie uma sala e passe o link para o seu amigo, ou entre com o código que ele te deu.</p>
-<div id="nprof"><div class="nlb">Seu nome e a cor da camisa</div><input id="nname" maxlength="14" placeholder="Seu nome" autocomplete="off"><div id="ncols"></div></div>
-<div id="nbtns"><div class="nb" id="ncreate">➕ Criar sala</div></div>
-<div id="njoin"><input id="nin" placeholder="Código da sala" maxlength="6" autocapitalize="characters" autocomplete="off"><div class="nb" id="njoinb">Entrar</div></div>
-<div id="nroom"><div id="ncode"></div><div class="nb" id="ncopy">🔗 Copiar link para o amigo</div><div id="nlink"></div></div>
-<div class="nb" id="nleave">Sair da sala</div></div></div>
-<div id="dismount">⬇ Descer</div>
-<div id="toprow"><div id="tools"></div><div id="mapbtn" class="tl">🌍 Mapa</div><div id="eatbtn" class="tl">🍖 Comer</div></div><div id="pb"><div></div></div>
-<div id="ib">🎒</div>
-<div id="inv"><div id="invbox"><div id="ix">✕</div><h2>🎒 Inventário</h2><p>Toque num bloco para colocá-lo no slot selecionado ou numa ferramenta para equipá-la. Tecla E fecha.</p><div id="grid"></div><div id="invact"><div id="savenow">💾 Salvar agora</div><div id="newworld">🗑 Novo mundo</div><div id="netopen">🌐 Online</div></div></div></div>
-<div id="touch">
-  <div class="tb" id="bu">▲</div>
-  <div class="tb" id="bl">◀</div>
-  <div class="tb" id="br">▶</div>
-  <div class="tb" id="bd">▼</div>
-  <div class="tb" id="bj">⤒</div>
-  <div class="tb" id="bm">Quebrar</div>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></symbol><symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8.5l9.5 9.5-8.5 8.5L3 11.5z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M3 6l1.2 1.2L6.5 4.8M3 12l1.2 1.2 2.3-2.4M3 18l1.2 1.2 2.3-2.4"/></symbol><symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2.9-1.2 1.8"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor" stroke="none"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></svg>
+<div class="topbar"><div class="wrap">
+  <header class="top">
+    <a class="logo" href="#topo">Julio Cezar <span>Dev</span></a>
+    <nav class="links" id="menu-principal" aria-label="Seções">
+      <a href="#pacotes">Pacotes</a>
+      <a href="#como">Como funciona</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Sobre mim</a>
+      <a class="menu-cta" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Pedir orçamento</a>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="theme-btn" id="tema" aria-label="Ativar tema escuro" title="Alternar tema claro/escuro"><svg class="wa-i" aria-hidden="true" focusable="false"><use id="tema-i" href="#i-moon"/></svg></button>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener">Orçamento</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </div>
+  </header>
+  <div class="menu-scrim" id="menu-scrim" aria-hidden="true"></div>
+</div><div class="progress" id="prog" aria-hidden="true"></div></div>
+<div class="hero-band"><div class="wrap">
+  <main id="topo">
+    <div class="hero">
+      <div>
+        <h1>Seu negócio com site próprio, rápido e no seu nome.</h1>
+        <p class="lead">O Julio Cezar Dev cria o seu site e entrega tudo para você: arquivos, contas e domínio, quando houver. Sem mensalidade de servidor enquanto o uso couber nos planos gratuitos das plataformas, e sem depender do desenvolvedor para mantê-lo no ar.</p>
+        <div class="cta">
+          <a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-ghost" href="#pacotes">Ver pacotes e valores</a>
+        </div>
+        <small>Pagamento único a partir de R$ 300. Pix: 50% na aprovação do orçamento e 50% na entrega.</small>
+        <a class="link-btn" href="#vantagens"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Por que escolher o Julio Cezar Dev?</a>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span class="url">seunegocio.com.br</span></div>
+        <div class="body">
+          <div class="t">Seu negócio,<br>do jeito que o cliente procura.</div>
+          <div class="s">Serviços, fotos, mapa e contato em um só lugar.</div>
+          <div class="row"><span class="pill"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Chamar no WhatsApp</span><span class="pill o">Ver serviços</span></div>
+          <div class="tiles"><b></b><b></b><b></b></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div></div>
+
+<section id="vantagens" aria-labelledby="vantagens-t">
+  <div class="wrap">
+    <div class="head vant-head">
+      <h2 id="vantagens-t">Por que escolher o Julio Cezar Dev?</h2>
+      <p>Quatro motivos para ter um site profissional para o seu negócio.</p>
+    </div>
+    <div class="vant-grid">
+      <div class="vant-card"><span class="kick">Credibilidade</span><h3>Seu negócio com endereço próprio</h3><p>Serviços, fotos e contato reunidos em um só lugar ajudam a apresentar a empresa de forma profissional a quem ainda não a conhece.</p></div>
+      <div class="vant-card"><span class="kick">Presença online</span><h3>Disponível 24 horas por dia</h3><p>O site fica na internet todos os dias, e o cliente consegue ver as informações do negócio a qualquer hora, mesmo fora do horário de atendimento.</p></div>
+      <div class="vant-card"><span class="kick">Contato</span><h3>Fácil de chamar pelo WhatsApp</h3><p>O botão de WhatsApp leva o cliente direto para a conversa com você, sem precisar procurar número ou perfil.</p></div>
+      <div class="vant-card"><span class="kick">Busca</span><h3>Pode ser encontrado no Google</h3><p>O pacote Profissional inclui SEO básico, que ajuda o site a ser encontrado nas buscas.</p></div>
+    </div>
+    <p class="vant-note">Ter um site é um passo importante para a presença online, mas não há garantia de vendas, de novos clientes nem de posição no Google, pois isso depende de vários fatores.</p>
+    <a class="btn btn-wa vant-cta" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Pedir orçamento</a>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <div class="head">
+      <h2>O que o Julio Cezar Dev desenvolve</h2>
+      <p>Sites institucionais, landing pages e sistemas personalizados, todos entregues com os acessos no seu nome. Veja qual deles resolve o seu caso.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <span class="svc-kind">Apresentar o negócio</span>
+        <h3>Site institucional</h3>
+        <div class="svc-info">
+          <h4>Problema que resolve</h4>
+          <p>Você quer mostrar o seu trabalho com mais detalhes e deixar o site preparado para ser encontrado no Google.</p>
+          <h4>O que é entregue</h4>
+          <p>Um site com até 5 seções ou páginas, galeria de fotos e botão de agendamento ou orçamento.</p>
+        </div>
+        <div class="svc-inc">
+          <h4>O que inclui</h4>
+          <ul><li>Até 5 seções ou páginas</li><li>Galeria de fotos</li><li>SEO básico, sem garantia de posição no Google</li><li>Botão de agendamento ou orçamento</li></ul>
+        </div>
+        <p class="svc-pk">Pacote: <b>Profissional</b></p>
+      </article>
+      <article class="svc">
+        <span class="svc-kind">Estar online rápido</span>
+        <h3>Landing page</h3>
+        <div class="svc-info">
+          <h4>Problema que resolve</h4>
+          <p>Você precisa estar online com o essencial para ser encontrado e contatado, sem um site grande.</p>
+          <h4>O que é entregue</h4>
+          <p>Um site de 1 página que apresenta o negócio e leva o cliente direto para o seu WhatsApp.</p>
+        </div>
+        <div class="svc-inc">
+          <h4>O que inclui</h4>
+          <ul><li>Apresentação e serviços</li><li>Botão de WhatsApp</li><li>Mapa e formulário de contato</li><li>Celular e computador</li></ul>
+        </div>
+        <p class="svc-pk">Pacote: <b>Básico</b></p>
+      </article>
+      <article class="svc">
+        <span class="svc-kind">Organizar a operação</span>
+        <h3>Sistema personalizado</h3>
+        <div class="svc-info">
+          <h4>Problema que resolve</h4>
+          <p>Você precisa de área restrita, de autonomia para alterar o conteúdo do site ou de funções próprias da sua operação.</p>
+          <h4>O que é entregue</h4>
+          <p>Login, área do cliente e painel administrativo, com módulos específicos quando o projeto pede.</p>
+        </div>
+        <div class="svc-inc">
+          <h4>O que inclui</h4>
+          <ul><li>Login e área do cliente</li><li>Painel para gerenciar o conteúdo</li><li>Dados protegidos por regras de acesso</li><li>Sob medida: agenda, catálogo, pedidos e relatórios</li></ul>
+        </div>
+        <p class="svc-pk">Pacotes: <b>Sistema</b> e <b>Sob medida</b></p>
+      </article>
+    </div>
+    <div class="head head-pk">
+      <h2>Escolha o tamanho do site que seu negócio precisa</h2>
+      <p>Valores em pagamento único. O preço final varia conforme o escopo, e tudo é combinado antes de começar.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Básico</h3>
+        <div class="price">R$ 300 a 450<small>pagamento único</small></div>
+        <p>Site de 1 página para apresentar o negócio.</p>
+        <ul><li>Apresentação e serviços</li><li>Botão de WhatsApp</li><li>Mapa e formulário de contato</li><li>Celular e computador</li></ul>
+        <div class="plan-actions"><button type="button" class="btn btn-detail" data-plan="basico" aria-haspopup="dialog"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Ver detalhes</button><a class="btn btn-ghost" href="https://wa.me/5569992736701?text=Quero%20saber%20mais%20sobre%20o%20pacote%20B%C3%A1sico." target="_blank" rel="noopener">Escolher este</a></div>
+      </article>
+      <article class="plan hot">
+        <span class="tag">Mais procurado</span>
+        <h3>Profissional</h3>
+        <div class="price">R$ 600 a 900<small>pagamento único</small></div>
+        <p>Para aparecer no Google e mostrar seu trabalho.</p>
+        <ul><li>Até 5 seções ou páginas</li><li>Galeria de fotos</li><li>SEO básico</li><li>Botão de agendamento ou orçamento</li></ul>
+        <div class="plan-actions"><button type="button" class="btn btn-detail" data-plan="profissional" aria-haspopup="dialog"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Ver detalhes</button><a class="btn btn-wa" href="https://wa.me/5569992736701?text=Quero%20saber%20mais%20sobre%20o%20pacote%20Profissional." target="_blank" rel="noopener">Escolher este</a></div>
+      </article>
+      <article class="plan">
+        <h3>Sistema</h3>
+        <div class="price">R$ 1.200 a 1.800<small>pagamento único</small></div>
+        <p>Tudo do Profissional, com área restrita.</p>
+        <ul><li>Login e área do cliente</li><li>Painel administrativo</li><li>Você gerencia o conteúdo do site</li><li>Dados protegidos por regras de acesso</li></ul>
+        <div class="plan-actions"><button type="button" class="btn btn-detail" data-plan="sistema" aria-haspopup="dialog"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Ver detalhes</button><a class="btn btn-ghost" href="https://wa.me/5569992736701?text=Quero%20saber%20mais%20sobre%20o%20pacote%20Sistema." target="_blank" rel="noopener">Escolher este</a></div>
+      </article>
+      <article class="plan">
+        <h3>Sob medida</h3>
+        <div class="price">A partir de R$ 2.000<small>conforme o projeto</small></div>
+        <p>Módulos específicos para a sua operação.</p>
+        <ul><li>Agenda</li><li>Catálogo</li><li>Pedidos</li><li>Relatórios</li></ul>
+        <div class="plan-actions"><button type="button" class="btn btn-detail" data-plan="sob-medida" aria-haspopup="dialog"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Ver detalhes</button><a class="btn btn-ghost" href="https://wa.me/5569992736701?text=Quero%20um%20or%C3%A7amento%20sob%20medida." target="_blank" rel="noopener">Pedir orçamento</a></div>
+      </article>
+    </div>
+    <button type="button" class="more-btn" id="abrir-extras" aria-haspopup="dialog">
+      <svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+      <span class="mb-txt"><strong>Ver extras e suporte mensal</strong><small>Domínio, módulos extras, ajustes e planos de suporte</small></span>
+      <svg class="wa-i mb-go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+    </button>
+    <dialog class="dlg" id="extras" aria-labelledby="extras-t">
+      <div class="dlg-head"><h2 id="extras-t">Extras e suporte mensal</h2><button type="button" class="dlg-x" id="fechar-extras" aria-label="Fechar">×</button></div>
+      <div class="two">
+<div>
+      <h3>Extras</h3>
+      <ul class="list list-top">
+        <li><span>Configuração de domínio (.com.br)</span><span>R$ 80</span></li>
+        <li><span>Módulo extra<small>blog, galeria, chat WhatsApp</small></span><span>R$ 100 a 250</span></li>
+        <li><span>Ajuste fora do escopo</span><span>R$ 50 por ajuste</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Suporte mensal (opcional)</h3>
+      <ul class="list list-top">
+        <li><span>Básico<small>pequenas alterações de texto e imagens, correções</small></span><span>R$ 40 a 60/mês</span></li>
+        <li><span>Completo<small>alterações, backup, monitoramento e suporte rápido</small></span><span>R$ 100 a 150/mês</span></li>
+      </ul>
+    </div>
+      </div>
+      <p class="dlg-note">Valores sujeitos a ajuste conforme o escopo.</p>
+    </dialog>
+  </div>
+</section>
+
+<section class="alt" id="saiba">
+  <div class="wrap">
+    <h2 class="saiba-t">Saiba mais</h2>
+    <div class="tabs" role="tablist" aria-label="Mais informações"><button type="button" role="tab" id="t-como" aria-controls="como" aria-selected="true" tabindex="0" data-p="como">Como funciona</button><button type="button" role="tab" id="t-seguranca" aria-controls="seguranca" aria-selected="false" tabindex="-1" data-p="seguranca">Segurança</button><button type="button" role="tab" id="t-projetos" aria-controls="projetos" aria-selected="false" tabindex="-1" data-p="projetos">Projetos</button><button type="button" role="tab" id="t-segmentos" aria-controls="segmentos" aria-selected="false" tabindex="-1" data-p="segmentos">Para quem é</button><button type="button" role="tab" id="t-garantias" aria-controls="garantias" aria-selected="false" tabindex="-1" data-p="garantias">O que você recebe</button><button type="button" role="tab" id="t-duvidas" aria-controls="duvidas" aria-selected="false" tabindex="-1" data-p="duvidas">Dúvidas</button></div>
+<div class="panel" role="tabpanel" id="como" aria-labelledby="t-como">
+<div class="head"><h2>Como funciona a contratação</h2><p>Você acompanha cada etapa e aprova antes de pagar a segunda parte.</p></div>
+  <div class="proc-wrap">
+    <ol class="proc">
+      <li class="proc-step">
+        <span class="proc-n" aria-hidden="true">1</span>
+        <div class="proc-card">
+          <span class="proc-label">Etapa 1</span>
+          <h3>Primeiro contato</h3>
+          <p>Você chama pelo WhatsApp, por e-mail ou pelo Instagram e conta sobre o seu negócio.</p>
+          <a class="proc-link" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+        </div>
+      </li>
+      <li class="proc-step">
+        <span class="proc-n" aria-hidden="true">2</span>
+        <div class="proc-card">
+          <span class="proc-label">Etapa 2</span>
+          <h3>Levantamento das necessidades</h3>
+          <p>O negócio é analisado e o escopo é combinado com você.</p>
+          <ul class="proc-list"><li>Define-se qual solução atende o seu caso: site institucional, landing page ou sistema personalizado.</li></ul>
+        </div>
+      </li>
+      <li class="proc-step">
+        <span class="proc-n" aria-hidden="true">3</span>
+        <div class="proc-card">
+          <span class="proc-label">Etapa 3</span>
+          <h3>Orçamento e contrato</h3>
+          <p>Os valores publicados são faixas, e o preço final varia conforme o escopo. Tudo é combinado antes de começar.</p>
+          <ul class="proc-list"><li>O escopo exato do projeto é definido no orçamento e no contrato.</li><li>Contrato de prestação de serviços com escopo, prazo, valor e condições de pagamento.</li><li>Extras, como domínio e módulos adicionais, são combinados por escrito antes da execução.</li></ul>
+          <span class="proc-tag">Pix: 50% na aprovação do orçamento</span>
+        </div>
+      </li>
+      <li class="proc-step">
+        <span class="proc-n" aria-hidden="true">4</span>
+        <div class="proc-card">
+          <span class="proc-label">Etapa 4</span>
+          <h3>Desenvolvimento</h3>
+          <p>Você vê como o projeto vai ficar, e o site é construído com o seu conteúdo.</p>
+          <ul class="proc-list"><li>Você envia textos, imagens, logotipo e informações do negócio.</li><li>Atrasos no envio de material ou na aprovação prorrogam o prazo de entrega na mesma medida.</li></ul>
+        </div>
+      </li>
+      <li class="proc-step">
+        <span class="proc-n" aria-hidden="true">5</span>
+        <div class="proc-card">
+          <span class="proc-label">Etapa 5</span>
+          <h3>Aprovação e entrega</h3>
+          <p>Você revisa e aprova antes de pagar a segunda parte. Com a quitação total, o site entra no ar e os acessos ficam com você.</p>
+          <ul class="proc-list"><li>2 rodadas de revisão inclusas, cada uma reunindo todos os ajustes de uma vez.</li><li>Teste em celular, tablet e computador antes da entrega.</li><li>Depois do pagamento total, código, contas e domínio (quando houver) ficam com você, e todos os acessos são entregues.</li></ul>
+          <span class="proc-tag">Pix: 50% na entrega</span>
+        </div>
+      </li>
+    </ol>
+    <aside class="proc-aside" aria-labelledby="proc-resumo-t">
+      <h3 id="proc-resumo-t">Condições em resumo</h3>
+      <dl>
+        <div><dt>Valores</dt><dd>Pagamento único a partir de R$ 300. O preço final varia conforme o escopo.</dd></div>
+        <div><dt>Pagamento</dt><dd>Via Pix: 50% na aprovação do orçamento e 50% na entrega.</dd></div>
+        <div><dt>Revisões e ajustes</dt><dd>2 rodadas de revisão inclusas. Ajustes fora do escopo ou depois da entrega custam R$ 50 cada.</dd></div>
+        <div><dt>Depois da entrega</dt><dd>Erros de funcionamento do que foi entregue são corrigidos sem custo pelo período definido no contrato. Depois, você pode pedir ajustes avulsos ou contratar o suporte mensal opcional.</dd></div>
+      </dl>
+      <a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Pedir orçamento</a>
+      <small>Valores sujeitos a ajuste conforme o escopo.</small>
+    </aside>
+  </div>
 </div>
-<div id="msg"><h1>🧱 MiniBlocos</h1>
-<p><b>Clique para jogar</b></p>
-<p>WASD mover · Espaço pular · Mouse olhar</p>
-<p>Clique esquerdo quebra · direito coloca</p>
-<p>1–6 ou roda do mouse escolhem o bloco · E inventário</p><p>Q troca a ferramenta · R troca o bloco do slot · M abre o mapa · segure o clique para minerar · Esc sai</p>
-<p>No celular: arraste para olhar, toque para agir</p><p>O mundo é salvo automaticamente</p><p><span id="netopen2">🌐 Jogar online com amigos</span></p></div>
+<div class="panel" role="tabpanel" id="seguranca" aria-labelledby="t-seguranca" hidden>
+    <div class="head"><h2>Segurança e proteção de dados</h2><p>Seu site e as informações dos seus clientes precisam de cuidado desde o início. Estas são as práticas aplicadas e conferidas antes da entrega.</p></div>
+    <div class="seg">
+      <div><b>Cada um vê só o que pode</b><span>Em sistemas com banco de dados, as regras de acesso são ativadas e testadas para que um cliente não consiga ver os dados de outro.</span></div>
+      <div><b>Chaves e senhas protegidas</b><span>Só a chave pública vai no código. Nenhuma senha nem dado pessoal dos usuários fica em arquivos públicos do site.</span></div>
+      <div><b>Cuidados com o administrador</b><span>Usuário admin com senha forte, senhas entregues por canal seguro e autenticação em duas etapas nas contas principais.</span></div>
+      <div><b>Conexão segura (HTTPS)</b><span>O cadeado fica ativo no navegador, protegendo a navegação de quem visita o site.</span></div>
+      <div><b>Cópia e controle com você</b><span>Você recebe uma cópia dos arquivos do site e as contas ficam em seu nome, sem depender do desenvolvedor. Essa cópia é dos arquivos; o serviço de backup faz parte do suporte mensal Completo, que é opcional.</span></div>
+      <div><b>LGPD e sigilo</b><span>Você é o responsável pelos dados dos seus clientes e recebe orientação geral sobre a política de privacidade, que não substitui assessoria jurídica. Os dados reais só são acessados para desenvolvimento, suporte ou manutenção e não são compartilhados com terceiros, salvo com as plataformas necessárias ao funcionamento do site (como Supabase, Cloudflare e GitHub) ou quando a lei exigir.</span></div>
+    </div>
+    <p class="note">Nenhum sistema é totalmente livre de riscos, mas essas práticas reduzem a chance de problemas.</p>
+  </div>
+<div class="panel" role="tabpanel" id="projetos" aria-labelledby="t-projetos" hidden>
+<div class="head"><h2>Projetos e demonstrações</h2><p>Exemplos do tipo de site que o Julio Cezar Dev desenvolve. Cada projeto é montado de acordo com o negócio do cliente.</p></div>
+    <!-- PORTFÓLIO: cada card tem um espaço de imagem (.card-media).
+         Para usar uma imagem real, salve o arquivo em assets/images/ e, dentro de .card-media, troque o bloco
+         <div class="thumb ..."> e a etiqueta <span class="card-badge"> por:
+         <img src="assets/images/NOME-DO-ARQUIVO.jpg" alt="Captura de tela do site de demonstração: NOME DO PROJETO" loading="lazy" width="1280" height="800">
+         Para o botão "Visualizar projeto" abrir o site da demonstração em vez do WhatsApp, troque o href do botão pelo endereço do projeto. -->
+    <div class="work">
+      <article class="card">
+        <div class="card-media">
+          <div class="thumb t1" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="card-badge">Prévia ilustrativa</span>
+        </div>
+        <div class="card-body">
+          <span class="kind">Demonstração</span>
+          <h3>Estética automotiva e de motos</h3>
+          <p class="card-desc">Site apresentado ao dono do negócio para mostrar como ficaria o atendimento online.</p>
+          <h4 class="feat-t">Principais funcionalidades</h4>
+          <ul class="feat"><li>Serviços e galeria</li><li>Botão de WhatsApp</li></ul>
+          <div class="card-foot"><a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio%21%20Quero%20visualizar%20o%20projeto%20%22Est%C3%A9tica%20automotiva%20e%20de%20motos%22." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Visualizar projeto</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media">
+          <div class="thumb t2" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="card-badge">Prévia ilustrativa</span>
+        </div>
+        <div class="card-body">
+          <span class="kind">Site institucional</span>
+          <h3>Empresa agropecuária</h3>
+          <p class="card-desc">Página moderna para apresentar a empresa, seus produtos e canais de contato.</p>
+          <h4 class="feat-t">Principais funcionalidades</h4>
+          <ul class="feat"><li>Apresentação da empresa</li><li>Contato direto</li></ul>
+          <div class="card-foot"><a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio%21%20Quero%20visualizar%20o%20projeto%20%22Empresa%20agropecu%C3%A1ria%22." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Visualizar projeto</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media">
+          <div class="thumb t3" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="card-badge">Prévia ilustrativa</span>
+        </div>
+        <div class="card-body">
+          <span class="kind">Sistema</span>
+          <h3>Plataforma para lava-jato</h3>
+          <p class="card-desc">Sistema com login, área do cliente e painel administrativo para gerenciar o negócio.</p>
+          <h4 class="feat-t">Principais funcionalidades</h4>
+          <ul class="feat"><li>Login e painel admin</li><li>Dados em nuvem</li></ul>
+          <div class="card-foot"><a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio%21%20Quero%20visualizar%20o%20projeto%20%22Plataforma%20para%20lava-jato%22." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Visualizar projeto</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="work-cta">
+      <span>Quer ver uma demonstração parecida com o seu negócio?</span>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/5569992736701?text=Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20de%20site." target="_blank" rel="noopener">Pedir demonstração</a>
+    </div>
+    <!-- DEPOIMENTOS: quando tiver depoimentos reais de clientes, copie este bloco para uma <section> e preencha.
+    <blockquote><p>"Texto do depoimento."</p><footer>Nome do cliente, negócio, cidade</footer></blockquote>
+    -->
+</div>
+<div class="panel" role="tabpanel" id="segmentos" aria-labelledby="t-segmentos" hidden>
+<div class="head"><h2>Ideal para quem vive de atender clientes</h2><p>Um site simples já coloca seu negócio onde o cliente procura: no Google e no WhatsApp.</p></div>
+    <div class="seg">
+      <div><b>Estética automotiva</b><span>Serviços, fotos de antes e depois e orçamento rápido.</span></div>
+      <div><b>Lava-jato</b><span>Tabela de serviços, localização e agendamento.</span></div>
+      <div><b>Oficinas mecânicas</b><span>Serviços, contato e área do cliente.</span></div>
+      <div><b>Agropecuária</b><span>Catálogo de produtos e atendimento por WhatsApp.</span></div>
+      <div><b>Comércio local</b><span>Vitrine online com mapa, horários e contato.</span></div>
+      <div><b>Profissionais autônomos</b><span>Apresentação profissional e botão de agendamento.</span></div>
+    </div>
+</div>
+<div class="panel" role="tabpanel" id="garantias" aria-labelledby="t-garantias" hidden>
+<div class="head"><h2>O que você recebe em todo projeto</h2><p>Tudo combinado por escrito em contrato, sem surpresa no meio do caminho.</p></div>
+    <ul class="checks">
+      <li>Contrato de prestação de serviços com escopo, prazo e valores</li>
+      <li>2 rodadas de revisão inclusas</li>
+      <li>Teste em celular, tablet e computador antes da entrega</li>
+      <li>Site com HTTPS ativo e senhas protegidas, com autenticação em duas etapas</li>
+      <li>Correção gratuita de erros de funcionamento após a entrega</li>
+      <li>Todos os acessos entregues em contas no seu nome</li>
+      <li>Cópia dos arquivos do site</li>
+      <li>Vídeo ou reunião mostrando como usar o painel</li>
+    </ul>
+    <div class="stack"><strong>Tecnologias usadas:</strong><span>HTML, CSS e JavaScript</span><span>GitHub</span><span>Cloudflare</span><span>Supabase</span></div>
+</div>
+<div class="panel" role="tabpanel" id="duvidas" aria-labelledby="t-duvidas" hidden>
+<div class="head"><h2>Dúvidas comuns</h2></div>
+    <details><summary>Preciso pagar mensalidade de servidor?</summary><p>Não, enquanto o uso couber nos limites dos planos gratuitos das plataformas. Esses limites, regras e preços são das próprias plataformas e podem mudar. Se o seu uso um dia passar do limite, pode ser necessário um plano pago da plataforma, contratado e pago por você.</p></details>
+    <details><summary>O site fica no nome do cliente?</summary><p>Sim. Depois do pagamento total, código, contas e domínio (quando houver) ficam com você, e todos os acessos são entregues. O domínio é registrado e renovado por você, em seu nome, e o registro e a renovação podem ter custo cobrado pelo serviço de registro. A configuração do domínio é um extra, listado em “Extras e suporte mensal”.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>Via Pix: 50% quando você aprova o orçamento e 50% na entrega, com o site já aprovado por você. A publicação e a entrega dos acessos acontecem depois do pagamento total.</p></details>
+    <details><summary>Como ficam as alterações depois da entrega?</summary><p>As 2 revisões estão inclusas. Depois da entrega, cada ajuste custa R$ 50, ou você contrata o suporte mensal e o desenvolvedor cuida das alterações.</p></details>
+    <details><summary>Os dados dos clientes ficam seguros?</summary><p>São aplicadas boas práticas: regras de acesso no banco de dados, chaves e senhas fora de arquivos públicos, HTTPS e autenticação em duas etapas nas contas. Nenhum sistema é totalmente livre de riscos, mas esses cuidados reduzem a chance de problemas.</p></details>
+    <details><summary>E a LGPD?</summary><p>Se o site coletar dados de clientes (cadastros, formulários, agendamentos), você é o responsável por esses dados e por avisar seus usuários, por exemplo com uma política de privacidade. A orientação do Desenvolvedor é geral e não substitui assessoria jurídica. Os dados reais só são acessados para desenvolvimento, suporte ou manutenção e não são compartilhados com terceiros, salvo com as plataformas necessárias ao funcionamento do site (como Supabase, Cloudflare e GitHub) ou quando a lei exigir.</p></details>
+    <details><summary>O site vai colocar o negócio no Google?</summary><p>O pacote Profissional inclui SEO básico para ajudar o seu site a ser encontrado. Não há garantia de posição no Google nem de aumento de vendas, pois isso depende de vários fatores.</p></details>
+</div>
+  </div>
+</section>
 
-<!-- three.js r128: usa lib/three.min.js (funciona offline); se o arquivo não existir, tenta o CDN -->
-<script>
-/* diagnóstico: mostra na tela os primeiros erros de carregamento (o primeiro costuma ser a causa) */
-window.__errs=[];
-window.__report=function(m){__errs.push(m);var d=document.getElementById('errbox');
-  if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#5a0000;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap;max-height:55%;overflow:auto;visibility:visible';d.onclick=function(){d.style.display='none'};(document.body||document.documentElement).appendChild(d);}
-  d.textContent='⚠ Erros ao carregar (o 1º é a causa; toque para fechar)\n'+__errs.slice(0,8).join('\n');};
-addEventListener('error',function(e){var t=e.target,m;
-  if(t&&t!==window&&t.tagName){var u=t.src||t.href||'';m='NÃO CARREGOU: <'+t.tagName.toLowerCase()+'> '+(u?u.split('/').slice(-3).join('/'):String(t.outerHTML).slice(0,80));}
-  else{if(/ResizeObserver/.test(e.message||''))return;m=String(e.filename||'').split('/').slice(-2).join('/')+':'+e.lineno+'  '+e.message;}
-  __report(m);},true);
-</script>
-<!-- JS: a ORDEM abaixo é importante (veja README.md) -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="sobre">
+      <figure class="sobre-foto">
+        <!-- FOTO: para colocar a sua foto, salve o arquivo em assets/images/ e troque o bloco <div class="sobre-ph"> abaixo por:
+             <img src="assets/images/NOME-DA-FOTO.jpg" alt="Julio Cezar, desenvolvedor" loading="lazy" width="800" height="1000">
+             Use uma foto na proporção 4:5 (vertical) para o melhor encaixe. -->
+        <div class="sobre-ph" aria-hidden="true"><span>JC</span></div>
+        <figcaption><b>Julio Cezar</b><span>Desenvolvedor de sites e sistemas</span></figcaption>
+      </figure>
+      <div class="sobre-txt">
+        <div class="head">
+          <h2>Sobre mim</h2>
+          <p>Quem está por trás do Julio Cezar Dev e como o seu projeto é conduzido.</p>
+        </div>
+        <div class="sobre-bloco">
+          <p>Sou o Julio Cezar, desenvolvedor de sites e sistemas. Crio soluções para negócios que vivem de atender clientes, como estética automotiva, lava-jato, oficinas, agropecuária e comércio local, para que sejam encontrados onde o cliente procura: no Google e no WhatsApp.</p>
+          <p>Desenvolvo com HTML, CSS e JavaScript, usando GitHub, Cloudflare e Supabase, e entrego tudo no seu nome: arquivos, contas e domínio, quando houver.</p>
+        </div>
+        <div class="sobre-bloco">
+          <h3>Como atuo</h3>
+          <ul class="sobre-atua">
+            <li><b>Sites institucionais</b><span>Apresentação do negócio, serviços, fotos e contato.</span></li>
+            <li><b>Landing pages</b><span>Site de 1 página com botão de WhatsApp, mapa e formulário de contato.</span></li>
+            <li><b>Sistemas personalizados</b><span>Login, área do cliente, painel administrativo e módulos sob medida.</span></li>
+          </ul>
+        </div>
+        <div class="sobre-bloco">
+          <h3>Meu compromisso com soluções personalizadas</h3>
+          <p>Cada projeto é montado de acordo com o negócio do cliente.</p>
+          <ul class="sobre-pts">
+            <li>Escopo, prazo e valores combinados por escrito em contrato</li>
+            <li>Você acompanha cada etapa e aprova antes de pagar a segunda parte</li>
+            <li>2 rodadas de revisão para deixar do seu jeito</li>
+            <li>Todos os acessos entregues em contas no seu nome</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Conversar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<script>
-/* ===== Carregador do MiniBlocos =====
-   Baixa o CSS e os scripts UM POR VEZ, na ordem da lista, e tenta de novo (até 6 vezes) se algum falhar:
-   o servidor do Acode às vezes derruba arquivos quando muitos são pedidos ao mesmo tempo.
-   Para adicionar um arquivo novo ao jogo, inclua o caminho dele nas listas abaixo (a ordem importa). */
-(function(){
-var CSS=[
- 'css/base/base.css',
- 'css/hud/hud.css',
- 'css/overlays/overlays.css',
- 'css/ui/hotbar.css',
- 'css/ui/picker.css',
- 'css/ui/toolbar.css',
- 'css/ui/inventory.css',
- 'css/panels/chest.css',
- 'css/panels/crafting.css',
- 'css/panels/map.css',
- 'css/panels/net.css',
- 'css/panels/ride.css',
- 'css/mobile/touch.css'
-],JS=[
- 'js/world/constants.js',
- 'js/world/blocks.js',
- 'js/world/terrain.js',
- 'js/storage/load-world.js',
- 'js/render/scene.js',
- 'js/render/textures.js',
- 'js/render/fire.js',
- 'js/render/chunks.js',
- 'js/render/selection.js',
- 'js/player/player.js',
- 'js/inventory/items.js',
- 'js/ui/block-icons.js',
- 'js/ui/hotbar.js',
- 'js/ui/inventory.js',
- 'js/ui/pixel-icons.js',
- 'js/player/tools.js',
- 'js/player/durability.js',
- 'js/input/keyboard-mouse.js',
- 'js/player/interaction.js',
- 'js/input/touch.js',
- 'js/systems/survival.js',
- 'js/ui/hud.js',
- 'js/combat/melee.js',
- 'js/blocks/campfire.js',
- 'js/blocks/chest.js',
- 'js/blocks/bed.js',
- 'js/blocks/doors.js',
- 'js/blocks/workbench.js',
- 'js/blocks/furnace.js',
- 'js/blocks/slopes.js',
- 'js/combat/bow.js',
- 'js/ui/map.js',
- 'js/blocks/hatch.js',
- 'js/blocks/fence.js',
- 'js/entities/ride.js',
- 'js/blocks/bucket.js',
- 'js/entities/animals.js',
- 'js/entities/fish.js',
- 'js/render/sky.js',
- 'js/render/atmosphere.js',
- 'js/storage/save-world.js',
- 'js/world/water.js',
- 'js/player/tools-extra.js',
- 'js/net/config.js',
- 'js/net/multiplayer.js',
- 'js/core/loop.js',
- 'js/main.js'
-];
-var THREE_CDN='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-var box=document.createElement('div');box.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9998;background:#000a;color:#fff;font:11px monospace;padding:3px 8px;border-radius:6px;pointer-events:none';document.body.appendChild(box);
-function get(url,max,cb,fail,n){n=n||0;
-  fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
-   .then(cb,function(e){if(n<max)setTimeout(function(){get(url,max,cb,fail,n+1)},200*(n+1));else fail(e);});}
-function run(code,url){var s=document.createElement('script');s.text=code+'\n//# sourceURL='+url;document.head.appendChild(s);}
-function loadThree(cb){   // usa lib/three.min.js; se não existir, tenta o CDN
-  get('lib/three.min.js',1,function(t){run(t,'lib/three.min.js');cb();},function(){
-    var s=document.createElement('script');s.src=THREE_CDN;s.onload=cb;s.onerror=function(){cb();};document.head.appendChild(s);});}
-var all=CSS.map(function(u){return['css',u];}).concat(JS.map(function(u){return['js',u];})),i=0;
-function done(){box.parentNode&&box.parentNode.removeChild(box);
-  if(!window.THREE){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99;background:#12202b;color:#fff;font:16px/1.5 sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px"><div><h2>N\u00e3o foi poss\u00edvel carregar o three.js</h2><p>Conecte-se \u00e0 internet ou coloque o arquivo <b>three.min.js</b> (vers\u00e3o r128) na pasta <b>lib/</b>.<br>Veja <b>lib/LEIA-ME.txt</b>.</p></div></div>');}
-  setTimeout(function(){var miss=[];['W','B','rnd','hm','spawnSpot','S','waterTex','matT','scene','camera','P','updateWater'].forEach(function(n){try{if(typeof eval(n)==='undefined')miss.push(n)}catch(e){miss.push(n)}});
-    if(miss.length||!window.THREE||String(THREE.REVISION)!=='128')__report('Verificação: '+(window.THREE?'three r'+THREE.REVISION+(String(THREE.REVISION)!=='128'?' (precisa ser r128)':''):'three.js AUSENTE')+(miss.length?' | faltando: '+miss.join(', '):''));},800);}
-function next(){
-  if(i>=all.length){done();return;}
-  var it=all[i++];box.textContent='Carregando '+i+'/'+all.length+'...';
-  get(it[1],6,function(t){if(it[0]==='css'){var st=document.createElement('style');st.textContent=t;document.head.appendChild(st);}else run(t,it[1]);next();},
-    function(e){__report('NÃO CARREGOU (após 6 tentativas): '+it[1]+' - '+e.message);box.textContent='Falha ao carregar '+it[1];});}
-loadThree(next);
-})();
-</script>
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Solicite o orçamento do seu site</h2>
+      <p>Fale com o Julio Cezar pelo WhatsApp, conte o que o seu negócio faz e receba um orçamento sem compromisso.</p>
+      <a class="btn btn-wa" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp (69) 99273-6701</a>
+      <div class="social">
+        <a href="mailto:juliocezardasilva903@gmail.com"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>juliocezardasilva903@gmail.com</a>
+        <a href="https://instagram.com/julio.cezar.s" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg>Instagram @julio.cezar.s</a>
+        <a href="https://github.com/julio-cezar-s" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-gh"/></svg>GitHub julio-cezar-s</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Julio Cezar <span>Dev</span></div>
+        <p>Sites sob medida para o seu negócio. Rápidos, modernos e no seu nome.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#topo"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Início</a></li>
+          <li><a href="#pacotes"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-tag"/></svg>Pacotes e valores</a></li>
+          <li><a href="#como"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-steps"/></svg>Como funciona</a></li>
+          <li><a href="#seguranca"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Segurança e dados</a></li>
+          <li><a href="#duvidas"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-help"/></svg>Dúvidas comuns</a></li>
+          <li><a href="#sobre"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Sobre mim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="https://wa.me/5569992736701" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp (69) 99273-6701</a></li>
+          <li><a href="mailto:juliocezardasilva903@gmail.com"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>juliocezardasilva903@gmail.com</a></li>
+          <li><a href="https://instagram.com/julio.cezar.s" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg>Instagram @julio.cezar.s</a></li>
+          <li><a href="https://github.com/julio-cezar-s" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-gh"/></svg>GitHub julio-cezar-s</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Julio Cezar Dev. Todos os direitos reservados.</span>
+      <span class="legal-links"><a href="#termos">Termos e condições</a><a href="#privacidade">Política de privacidade</a></span>
+      <span>Valores sujeitos a ajuste conforme o escopo.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-wa wa-float" href="https://wa.me/5569992736701?text=Ol%C3%A1%2C%20Julio!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a>
+<dialog class="dlg" id="pacote" aria-labelledby="pacote-t">
+  <div class="dlg-head"><h2 id="pacote-t">Pacote</h2><button type="button" class="dlg-x" id="fechar-pacote" aria-label="Fechar">×</button></div>
+  <div class="pk-price" id="pk-price"></div>
+  <p class="pk-resumo" id="pk-resumo"></p>
+  <div class="pk-grid">
+    <div><h3>O que inclui</h3><ul class="checks pk-list" id="pk-inclui"></ul></div>
+    <div>
+      <h3>Ideal para</h3><p id="pk-ideal"></p>
+      <h3>Fica de fora</h3><p id="pk-fora"></p>
+      <p class="pk-obs" id="pk-obs" hidden></p>
+    </div>
+  </div>
+  <div class="pk-common">
+    <h3>Em todos os pacotes</h3>
+    <ul class="checks pk-list">
+      <li>Pagamento via Pix: 50% na aprovação do orçamento e 50% na entrega</li>
+      <li>2 rodadas de revisão inclusas</li>
+      <li>Hospedagem em plataformas gratuitas, sem mensalidade de servidor enquanto o uso couber nos limites gratuitos</li>
+      <li>Código, contas e domínio (quando houver) no nome do cliente, com todos os acessos entregues</li>
+    </ul>
+  </div>
+  <a class="btn btn-wa dlg-cta" id="pk-cta" href="#" target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Pedir orçamento deste pacote</a>
+</dialog>
+
+<dialog class="dlg legal" id="termos" aria-labelledby="termos-t">
+  <div class="lg-head"><div><h2 id="termos-t">Termos e condições</h2><small>Última atualização: 24 de novembro de 2026</small></div><button type="button" class="dlg-x" aria-label="Fechar">×</button></div>
+  <div class="lg-body">
+    <div class="lg-sum"><b>Resumo rápido</b><ul>
+      <li>O site apresenta os serviços do Julio Cezar Dev. Os valores são faixas e dependem do escopo de cada projeto.</li>
+      <li>Cada projeto é formalizado em contrato escrito, que prevalece sobre estes termos.</li>
+      <li>Depois da quitação total, o site, o código e o conteúdo ficam com o cliente.</li>
+      <li>Não há garantia de vendas, de visitas nem de posição no Google.</li>
+    </ul></div>
+    <section class="lg-sec"><h3>1. Quem somos e aceitação</h3><p>Estes Termos e Condições regulam o uso deste site e a contratação dos serviços de criação de sites oferecidos por Julio Cezar Dev (“Desenvolvedor”). Ao navegar pelo site ou contratar os serviços, você declara que leu e concorda com estes termos. Se não concordar, não utilize o site nem os serviços.</p></section>
+    <section class="lg-sec"><h3>2. Serviços oferecidos</h3><p>O Desenvolvedor cria sites sob medida nos pacotes Básico, Profissional, Sistema e Sob medida. As descrições e os valores publicados neste site têm caráter informativo. O escopo exato de cada projeto é definido no orçamento e no contrato.</p></section>
+    <section class="lg-sec"><h3>3. Orçamento, valores e pagamento</h3><p>Os valores divulgados são faixas e podem variar conforme o escopo. O pagamento é feito por Pix, em pagamento único dividido em 50% na aprovação do orçamento e 50% na entrega, com o site já aprovado por você. A publicação do site e a entrega dos acessos ocorrem somente após a quitação total. Itens extras, como domínio e módulos adicionais, são combinados por escrito antes da execução.</p></section>
+    <section class="lg-sec"><h3>4. Contrato</h3><p>Cada projeto é formalizado em contrato de prestação de serviços, com escopo, prazo, valor e condições de pagamento. Alterações só valem se feitas por escrito, inclusive por WhatsApp ou e-mail, com confirmação das duas partes.</p></section>
+    <section class="lg-sec"><h3>5. Responsabilidades do cliente</h3><ul><li>Fornecer textos, imagens, logotipo e informações corretos e responder dentro do prazo combinado.</li><li>Garantir que o material enviado é de sua autoria ou que tem direito de uso, incluindo fotos, marcas, músicas e textos de terceiros.</li><li>Criar e manter, em seu próprio nome, as contas das plataformas usadas na publicação, como GitHub, Cloudflare e Supabase, com o acompanhamento do Desenvolvedor.</li><li>Registrar e renovar o domínio, se quiser um. O registro e a renovação podem ter custo cobrado pelo serviço de registro. O domínio fica sempre em nome do cliente.</li></ul><p>Atrasos no envio de material ou na aprovação prorrogam o prazo de entrega na mesma medida.</p></section>
+    <section class="lg-sec"><h3>6. Revisões e alterações fora do escopo</h3><p>Estão incluídas 2 rodadas de revisão sobre o escopo contratado, e cada rodada deve reunir todos os ajustes de uma vez. Ajustes fora do escopo ou solicitados após a entrega final são cobrados à parte, a R$ 50,00 por ajuste, salvo outro valor combinado por escrito. Novas funcionalidades ou páginas são orçadas separadamente.</p></section>
+    <section class="lg-sec"><h3>7. Propriedade e propriedade intelectual</h3><p>Após a quitação total, o cliente é o dono do site, do código e de todo o conteúdo e recebe acesso completo às contas e aos arquivos utilizados. Bibliotecas e ferramentas de código aberto seguem suas próprias licenças. Salvo pedido contrário por escrito, o Desenvolvedor pode citar o projeto em seu portfólio e nas redes sociais. Os textos, o layout e a marca “Julio Cezar Dev” deste site não podem ser copiados ou reproduzidos sem autorização.</p></section>
+    <section class="lg-sec"><h3>8. Plataformas de terceiros</h3><p>Os sites são publicados em plataformas com planos gratuitos, que têm limites de uso e regras próprias e podem mudar suas condições, limites ou preços. O Desenvolvedor não se responsabiliza por indisponibilidade, mudanças de regras ou cobranças feitas por essas plataformas. Se o uso ultrapassar os limites gratuitos, pode ser necessário contratar um plano pago, de responsabilidade do cliente. Bancos de dados em plano gratuito podem ser pausados por inatividade, e o Desenvolvedor informa as medidas de prevenção disponíveis.</p></section>
+    <section class="lg-sec"><h3>9. Suporte e correção de erros</h3><p>Erros de funcionamento do que foi entregue são corrigidos sem custo pelo período definido no contrato, contado da entrega. Depois disso, o suporte é feito por ajustes avulsos ou pelo plano de suporte mensal opcional, que pode ser cancelado com o aviso previsto no contrato.</p></section>
+    <section class="lg-sec"><h3>10. Cancelamento</h3><p>Se o cliente cancelar o projeto depois de iniciado, o valor da primeira parcela não é devolvido, pois cobre o trabalho já iniciado. Se o trabalho realizado ultrapassar esse valor, é cobrada a diferença proporcional ao que foi feito. Se o Desenvolvedor cancelar sem justa causa, devolve os valores recebidos referentes ao que não foi entregue.</p></section>
+    <section class="lg-sec"><h3>11. Limitação de responsabilidade</h3><p>O Desenvolvedor não garante resultados de vendas, posição no Google ou número de visitas, pois dependem de fatores fora do seu controle. A responsabilidade do Desenvolvedor fica limitada ao valor total pago pelo contrato.</p></section>
+    <section class="lg-sec"><h3>12. Uso do site e links externos</h3><p>Este site deve ser usado de forma lícita. Não é permitido tentar acessar áreas restritas, interferir no funcionamento ou usar o conteúdo para fins ilegais. O site contém links para serviços de terceiros, como WhatsApp, Instagram e GitHub, sobre cujo conteúdo e políticas o Desenvolvedor não tem controle.</p></section>
+    <section class="lg-sec"><h3>13. Privacidade</h3><p>O tratamento de dados pessoais está descrito na <a href="#privacidade">Política de privacidade</a>.</p></section>
+    <section class="lg-sec"><h3>14. Alterações, lei aplicável e contato</h3><p>Estes termos podem ser atualizados a qualquer momento, e vale a versão publicada neste site na data de uso. Contratos já assinados não são alterados por essas atualizações. Eles são regidos pelas leis da República Federativa do Brasil. Dúvidas podem ser enviadas para <a href="mailto:juliocezardasilva903@gmail.com">juliocezardasilva903@gmail.com</a> ou pelo WhatsApp <a href="https://wa.me/5569992736701" target="_blank" rel="noopener">(69) 99273-6701</a>.</p></section>
+  </div>
+</dialog>
+
+<dialog class="dlg legal" id="privacidade" aria-labelledby="privacidade-t">
+  <div class="lg-head"><div><h2 id="privacidade-t">Política de privacidade</h2><small>Última atualização: 24 de novembro de 2026</small></div><button type="button" class="dlg-x" aria-label="Fechar">×</button></div>
+  <div class="lg-body">
+    <div class="lg-sum"><b>Resumo rápido</b><ul>
+      <li>Este site não tem formulários de cadastro, não usa cookies de publicidade nem ferramentas de análise de visitantes.</li>
+      <li>Os dados pessoais são tratados quando você entra em contato ou contrata um serviço, para responder, orçar e executar o projeto.</li>
+      <li>Os dados não são vendidos. Só são compartilhados quando o serviço exige ou a lei determina.</li>
+      <li>Você pode exercer seus direitos previstos na LGPD pelos canais de contato abaixo.</li>
+    </ul></div>
+    <section class="lg-sec"><h3>1. Quem é o responsável</h3><p>Julio Cezar Dev é o responsável pelo tratamento dos dados pessoais descritos nesta política, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD). Contato para assuntos de privacidade: <a href="mailto:juliocezardasilva903@gmail.com">juliocezardasilva903@gmail.com</a> ou pelo WhatsApp <a href="https://wa.me/5569992736701" target="_blank" rel="noopener">(69) 99273-6701</a>.</p></section>
+    <section class="lg-sec"><h3>2. Quais dados são tratados</h3><ul><li><b>Navegação no site:</b> o site não coleta nome, e-mail ou telefone por formulário. O navegador guarda apenas a sua preferência de tema (claro ou escuro), no próprio aparelho.</li><li><b>Fontes do Google:</b> ao carregar a página, o navegador pode solicitar fontes ao Google Fonts, que pode receber dados técnicos como o endereço IP.</li><li><b>Hospedagem:</b> a plataforma que hospeda este site pode registrar dados técnicos de acesso, como endereço IP, data e hora, conforme as suas próprias políticas.</li><li><b>Contato:</b> se você escrever por WhatsApp, e-mail ou Instagram, são tratados seu nome, número ou perfil, a mensagem e as informações do seu negócio que você enviar.</li><li><b>Clientes:</b> para contratos, podem ser tratados nome, CPF ou CNPJ, endereço, contatos, comprovantes de pagamento via Pix e os materiais enviados para o site, como textos, logotipos e fotos.</li></ul></section>
+    <section class="lg-sec"><h3>3. Para que os dados são usados</h3><p>Para responder mensagens, elaborar orçamentos, formalizar e executar contratos, publicar e dar suporte ao site, emitir recibos e cumprir obrigações legais. Os dados não são usados para publicidade de terceiros.</p></section>
+    <section class="lg-sec"><h3>4. Bases legais</h3><p>O tratamento ocorre com base na LGPD, principalmente na execução de contrato ou de procedimentos preliminares a pedido do titular, no cumprimento de obrigação legal ou regulatória, no legítimo interesse para atender solicitações de contato e, quando necessário, no consentimento.</p></section>
+    <section class="lg-sec"><h3>5. Compartilhamento</h3><p>Os dados não são vendidos. Podem ser tratados por plataformas necessárias à comunicação e à entrega do serviço, como WhatsApp, Google, Instagram, GitHub, Cloudflare e Supabase, cada uma com suas próprias políticas. Também podem ser compartilhados com autoridades quando a lei exigir.</p></section>
+    <section class="lg-sec"><h3>6. Dados coletados pelos sites entregues aos clientes</h3><p>Se o site de um cliente coletar dados de pessoas (cadastros, formulários, agendamentos), o contratante é o responsável por esses dados e por informar seus usuários, por exemplo com uma política de privacidade própria. O Desenvolvedor só acessa dados reais durante o desenvolvimento, o suporte ou a manutenção e não os compartilha com terceiros, salvo com as plataformas necessárias ao funcionamento do site, como Supabase, Cloudflare e GitHub, ou quando a lei exigir.</p></section>
+    <section class="lg-sec"><h3>7. Armazenamento e prazo</h3><p>Os dados são mantidos pelo tempo necessário para cumprir as finalidades acima e os prazos legais. Depois disso, são eliminados ou anonimizados. Algumas plataformas usadas podem armazenar dados em servidores fora do Brasil.</p></section>
+    <section class="lg-sec"><h3>8. Segurança</h3><p>São adotadas medidas como acesso restrito, senhas fortes, autenticação em duas etapas nas contas principais, envio de senhas por canal seguro e conexão HTTPS. Nenhum sistema é totalmente livre de riscos, mas essas práticas reduzem a chance de incidentes.</p></section>
+    <section class="lg-sec"><h3>9. Seus direitos</h3><p>Você pode solicitar a confirmação de que seus dados são tratados, o acesso, a correção de dados incompletos ou desatualizados, a anonimização, o bloqueio ou a eliminação de dados desnecessários, a portabilidade, informações sobre compartilhamento e a revogação do consentimento, além de se opor a um tratamento. Envie o pedido pelos canais de contato. A resposta é dada em prazo razoável, e você também pode recorrer à Autoridade Nacional de Proteção de Dados (ANPD).</p></section>
+    <section class="lg-sec"><h3>10. Cookies e armazenamento local</h3><p>O site não usa cookies de rastreamento nem de publicidade. O armazenamento local do navegador é usado apenas para lembrar a sua escolha de tema, e você pode apagá-lo nas configurações do navegador.</p></section>
+    <section class="lg-sec"><h3>11. Crianças e adolescentes</h3><p>Os serviços são destinados a empresas e profissionais. O site não é direcionado a menores de 18 anos e não coleta dados de crianças de forma intencional.</p></section>
+    <section class="lg-sec"><h3>12. Alterações desta política</h3><p>Esta política pode ser atualizada. A versão vigente é sempre a publicada neste site, com a data da última atualização no topo. Veja também os <a href="#termos">Termos e condições</a>.</p></section>
+  </div>
+</dialog>
+
+<button type="button" class="to-top" id="voltar-topo" aria-label="Voltar ao topo"><svg class="wa-i" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></button>
+
 </body>
 </html>
