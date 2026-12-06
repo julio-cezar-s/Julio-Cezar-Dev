@@ -1,7 +1,7 @@
 /* Julio Cezar Dev - folha de estilos principal */
 :root{
   --bg:#f2f7fd; --surface:#ffffff; --ink:#0b1b33; --muted:#4d6382; --line:#d3e1f2;
-  --brand:#0066ff; --brand-ink:#ffffff; --accent:#12853f; --accent-ink:#ffffff;
+  --brand:#0066ff; --brand-txt:#0057e0; --brand-ink:#ffffff; --accent:#12853f; --accent-ink:#ffffff;
   --soft:#e0edff; --foot-bg:#e6eef9; --band-h:#ecf3fc; --band-p:#fafcff; --band-s:#e4eefb;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -10,12 +10,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#07111f; --surface:#0e1b30; --ink:#e8f1fc; --muted:#9db3d3; --line:#22385a;
-    --brand:#4da3ff; --brand-ink:#03132b; --soft:#102440; --foot-bg:#0c1a2e; --band-h:#091527; --band-p:#0b1829; --band-s:#0e1e36; color-scheme:dark;
+    --brand:#4da3ff; --brand-txt:#4da3ff; --brand-ink:#03132b; --soft:#102440; --foot-bg:#0c1a2e; --band-h:#091527; --band-p:#0b1829; --band-s:#0e1e36; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#07111f; --surface:#0e1b30; --ink:#e8f1fc; --muted:#9db3d3; --line:#22385a;
-  --brand:#4da3ff; --brand-ink:#03132b; --soft:#102440; --foot-bg:#0c1a2e; --band-h:#091527; --band-p:#0b1829; --band-s:#0e1e36; color-scheme:dark;
+  --brand:#4da3ff; --brand-txt:#4da3ff; --brand-ink:#03132b; --soft:#102440; --foot-bg:#0c1a2e; --band-h:#091527; --band-p:#0b1829; --band-s:#0e1e36; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr,calc(66px + env(safe-area-inset-top,0px))) + 10px)}
@@ -109,7 +109,7 @@ section.alt{background:var(--band-s)}
 .proc-card p{color:var(--muted);font-size:.97rem;margin:8px 0 0}
 .proc-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .proc-list li{display:flex;align-items:flex-start;gap:10px;font-size:.95rem}
-.proc-list li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--soft);color:var(--brand);font-size:.75rem;font-weight:700}
+.proc-list li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--soft);color:var(--brand-txt);font-size:.75rem;font-weight:700}
 .proc-tag{display:inline-block;margin-top:14px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
 .proc-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
 .proc-link:hover{filter:brightness(1.15)}
@@ -288,13 +288,13 @@ dialog.legal .lg-sec h3{font-size:1.08rem;margin:0 0 6px;color:var(--ink)}
 .t3{background:linear-gradient(135deg,#0a2a5c,#0066ff)}
 .card-badge{position:absolute;right:10px;top:10px;z-index:2;background:rgba(8,20,40,.62);color:#fff;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card .kind{align-self:flex-start;background:var(--soft);color:var(--brand);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.card .kind{align-self:flex-start;background:var(--soft);color:var(--brand-txt);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
 .card h3{font-size:1.25rem}
 .card-desc{color:var(--muted);font-size:.97rem}
 .card .feat-t{margin:6px 0 0;font:700 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .feat li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
-.feat li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8rem;margin-top:1px}
+.feat li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand-txt);font-weight:700;font-size:.8rem;margin-top:1px}
 .card-foot{margin-top:auto;padding-top:14px}
 .card-foot .btn{width:100%;justify-content:center}
 @media(min-width:600px) and (max-width:900px){
@@ -306,14 +306,14 @@ dialog.legal .lg-sec h3{font-size:1.08rem;margin:0 0 6px;color:var(--ink)}
 #pacotes .head-pk{margin-top:44px}
 #pacotes .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #pacotes .svc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
-#pacotes .svc-kind{align-self:flex-start;background:var(--soft);color:var(--brand);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+#pacotes .svc-kind{align-self:flex-start;background:var(--soft);color:var(--brand-txt);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
 #pacotes .svc h3{font-size:1.35rem}
 #pacotes .svc h4{margin:0 0 4px;font:700 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 #pacotes .svc-info p{color:var(--ink);font-size:.97rem}
 #pacotes .svc-info h4:not(:first-child){margin-top:14px}
 #pacotes .svc-inc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #pacotes .svc-inc li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
-#pacotes .svc-inc li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8rem;margin-top:1px}
+#pacotes .svc-inc li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand-txt);font-weight:700;font-size:.8rem;margin-top:1px}
 #pacotes .svc-pk{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:.95rem}
 #pacotes .svc-pk b{color:var(--ink);font-weight:700}
 @media(max-width:1020px) and (min-width:601px){
@@ -363,7 +363,7 @@ dialog.legal .lg-sec h3{font-size:1.08rem;margin:0 0 6px;color:var(--ink)}
 .vant-head h2{text-wrap:balance}
 .vant-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .vant-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:14px;padding:20px 18px}
-.vant-card .kick{display:inline-block;background:var(--soft);color:var(--brand);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.vant-card .kick{display:inline-block;background:var(--soft);color:var(--brand-txt);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:12px}
 .vant-card h3{font-size:1.12rem;margin:0}
 .vant-card p{color:var(--muted);font-size:.96rem;margin:8px 0 0}
 .vant-note{margin:22px 0 0;max-width:46em;color:var(--muted);font-size:.95rem}
