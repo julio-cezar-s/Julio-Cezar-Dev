@@ -306,7 +306,7 @@ dialog.legal .lg-sec h3{font-size:1.08rem;margin:0 0 6px;color:var(--ink)}
 #pacotes .head-pk{margin-top:44px}
 #pacotes .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #pacotes .svc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
-#pacotes .svc-kind{align-self:flex-start;background:var(--soft);color:var(--brand-txt);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+#pacotes .svc-kind,#tecnico .svc-kind{align-self:flex-start;background:var(--soft);color:var(--brand-txt);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
 #pacotes .svc h3{font-size:1.35rem}
 #pacotes .svc h4{margin:0 0 4px;font:700 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 #pacotes .svc-info p{color:var(--ink);font-size:.97rem}
@@ -439,3 +439,14 @@ html.menu-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .nav-js nav.links,.nav-js .menu-scrim,.menu-btn,.menu-btn .bars i{transition:none}
 }
+
+/* Suporte técnico e informática */
+#tecnico .tec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+#tecnico .tec{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+#tecnico .tec h3{font-size:1.35rem}
+#tecnico .tec>p{color:var(--muted);font-size:.97rem}
+#tecnico .tec .list li{font-size:.95rem}
+#tecnico .tec .btn{margin-top:auto}
+#tecnico .tec-note{margin-top:20px;color:var(--muted);font-size:.9rem;max-width:60em}
+@media(max-width:1020px){#tecnico .tec-grid{grid-template-columns:1fr}}
+@media(max-width:480px){#tecnico .tec .list li{flex-direction:column;gap:4px}#tecnico .tec .list li span:last-child{white-space:normal}}

@@ -129,7 +129,7 @@ function iniciarSite(){
     var root=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     var bar=document.querySelector('.topbar'),prog=document.getElementById('prog'),up=document.getElementById('voltar-topo');
     var links=[].slice.call(document.querySelectorAll('nav.links a'));
-    var secP=document.getElementById('pacotes'),secS=document.getElementById('saiba'),secB=document.getElementById('sobre');
+    var secP=document.getElementById('pacotes'),secT=document.getElementById('tecnico'),secS=document.getElementById('saiba'),secB=document.getElementById('sobre');
     var tick=false;
     /* Altura do cabeçalho fixo (sem depender do estado rolado): usada para as âncoras não ficarem escondidas */
     function medeCab(){
@@ -144,6 +144,7 @@ function iniciarSite(){
     function spy(){
       var y=window.innerHeight*0.35,key=null;
       if(inView(secP,y))key='pacotes';
+      else if(inView(secT,y))key='tecnico';
       else if(inView(secS,y)){var t=document.querySelector('.tabs [aria-selected="true"]');key=t?t.dataset.p:null;}
       else if(inView(secB,y))key='sobre';
       links.forEach(function(a){if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
